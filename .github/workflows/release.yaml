@@ -13,6 +13,8 @@ jobs:
     name: Tests
     uses: ./.github/workflows/ci.yaml
     secrets: inherit
+    permissions:
+      contents: write # Needed by release-to-test-branch job in ci.yaml (nested permissions must be granted by caller)
 
   release:
     name: Release charm
